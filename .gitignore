@@ -210,6 +210,7 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
+.ruff_defaults.toml
 
 # PyPI configuration file
 .pypirc
@@ -221,3 +222,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# hatch-vcs
+src/*/_version.py

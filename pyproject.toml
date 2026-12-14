@@ -1,0 +1,92 @@
+[project]
+name = "aml-test"
+description = "Python package for testing ACPI AML interpreters"
+requires-python = ">=3.13"
+keywords = []
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Hardware",
+    "Typing :: Typed"
+]
+dependencies = [
+    "pytest ~= 9.2.0"
+]
+dynamic = ["version"]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[[project.authors]]
+name = "Armin Wolf"
+email = "armin.wolf@mailbox.tu-dresden.de"
+
+[project.urls]
+Repository = "https://github.com/Wer-Wolf/aml-test"
+Documentation = "https://aml-test.readthedocs.io/"
+Bugtracker = "https://github.com/Wer-Wolf/aml-test/issues"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/aml_test/_version.py"
+
+[[tool.hatch.envs.hatch-test.matrix]]
+python = ["3.13", "3.14", "3.15"]
+
+[tool.hatch.envs.docs]
+python = ">=3.13"
+dependencies = [
+    "sphinx ~= 9.2.0",
+    "sphinx-pyproject ~= 0.3.0",
+    "sphinx-rtd-theme ~= 3.1.0"
+]
+
+[tool.hatch.envs.docs.scripts]
+build = "sphinx-build {args} docs docs/_build"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github"]
+
+[tool.hatch.envs.hatch-check-fmt]
+config-path = ".ruff_defaults.toml"
+
+[tool.hatch.envs.hatch-check-code]
+config-path = ".ruff_defaults.toml"
+
+[tool.ruff]
+extend = ".ruff_defaults.toml"
+line-length = 100
+
+[tool.ruff.lint]
+ignore = [
+    "TID252",   # relative imports
+    "S101",     # assert statements
+]
+
+[tool.sphinx-pyproject]
+project = "aml-test"
+copyright = "2026 Armin Wolf"
+html_theme = "sphinx_rtd_theme"
+extensions = [
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.viewcode"
+]
+autodoc_typehints_format = "short"
+autodoc_warningiserror = true
+
+[tool.sphinx-pyproject.autodoc_default_options]
+show-inheritance = true
+member-order = "bysource"
+ignore-module-all = true
